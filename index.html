@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILENTXKILLER_86 - Premium Plans</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2c7be5;
+      --primary-dark: #1a68d1;
+      --secondary: #ff6b6b;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --light-gray: #e2e8f0;
+      --success: #10b981;
+      --card-bg: #ffffff;
+      --body-bg: #f1f5f9;
+      --text-color: #334155;
+      --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --card-hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .dark-mode {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --dark: #f8fafc;
+      --light: #1e293b;
+      --gray: #94a3b8;
+      --light-gray: #334155;
+      --card-bg: #1e293b;
+      --body-bg: #0f172a;
+      --text-color: #e2e8f0;
+      --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+      --card-hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+      background-color: var(--body-bg);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--light-gray);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      color: var(--primary);
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+    .theme-toggle:hover {
+        transform: scale(1.1) rotate(15deg);
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .plan-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      width: 100%;
+    }
+
+    .plan-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 30px 25px;
+      transition: all 0.4s ease;
+      border: 1px solid var(--light-gray);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .plan-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 15px;
+      right: -30px;
+      background: var(--secondary);
+      color: white;
+      padding: 5px 30px;
+      font-size: 12px;
+      font-weight: 600;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .plan-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .plan-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-color);
+      margin-bottom: 20px;
+    }
+
+    .plan-price span {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gray);
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px;
+      text-align: left;
+    }
+
+    .plan-features li {
+      color: var(--text-color);
+      margin-bottom: 12px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plan-features li i {
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .purchase-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .purchase-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .purchase-btn:hover::before {
+      left: 100%;
+    }
+
+    .purchase-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 14px rgba(44, 123, 229, 0.25);
+    }
+
+    .payment-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .payment-modal.active {
+      opacity: 1;
+    }
+
+    .payment-content {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 30px;
+      width: 90%;
+      max-width: 450px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+    
+    .payment-modal.active .payment-content {
+      transform: scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: var(--gray);
+      cursor: pointer;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .close-btn:hover {
+      color: var(--secondary);
+      transform: rotate(90deg);
+    }
+
+    .payment-tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--body-bg);
+      padding: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--gray);
+      transition: all 0.3s;
+      border-radius: 8px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .qr-code-container {
+      margin: 20px 0;
+      padding: 15px;
+      background: white;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .qr-code-container img {
+      max-width: 200px;
+      border-radius: 10px;
+    }
+
+    .manual-input input {
+      width: 100%;
+      max-width: 300px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--light-gray);
+      margin-bottom: 15px;
+      text-align: center;
+      background: var(--body-bg);
+      color: var(--text-color);
+      font-size: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      max-width: 300px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 14px rgba(44, 123, 229, 0.25);
+    }
+
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      z-index: 1001;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      animation: toastIn 0.5s, toastOut 0.5s 2.5s;
+    }
+    @keyframes toastIn { from { bottom: -50px; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+    @keyframes toastOut { from { bottom: 30px; opacity: 1; } to { bottom: -50px; opacity: 0; } }
+    
+    .footer {
+        width: 100%;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        color: var(--gray);
+    }
+    .footer p {
+        font-size: 14px;
+    }
+    .footer .ai-credit {
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2.2rem; }
+      .plan-container { grid-template-columns: 1fr; }
+      .payment-content { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <h1>SILENTXKILLER_86 PREMIUM PLANS</h1>
+      <p>Unlock exclusive features with our premium subscription plans. Choose the perfect plan for your needs and elevate your experience.</p>
+    </div>
+
+    <div class="plan-container">
+      <div class="plan-card">
+        <div class="plan-title">1-DAY TRIAL</div>
+        <div class="plan-price">₹250 <span>/ day</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i>3 Predictions / Day</li>
+          <li><i class="fas fa-check-circle"></i>20% Refund Policy</li>
+          <li><i class="fas fa-check-circle"></i>Basic Features Access</li>
+          <li><i class="fas fa-check-circle"></i>Email Support</li>
+        </ul>
+        <button class="purchase-btn" onclick="showPayment('1-Day', '250')">PURCHASE NOW</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-title">2-DAY PLAN</div>
+        <div class="plan-price">₹350 <span>/ 2 days</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i>4 Predictions / Day</li>
+          <li><i class="fas fa-check-circle"></i>25% Refund Policy</li>
+          <li><i class="fas fa-check-circle"></i>Basic Features Access</li>
+          <li><i class="fas fa-check-circle"></i>Priority Email Support</li>
+        </ul>
+        <button class="purchase-btn" onclick="showPayment('2-Day', '350')">PURCHASE NOW</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-title">WEEKLY</div>
+        <div class="plan-price">₹249 <span>/ week</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i>5 Predictions / Day</li>
+          <li><i class="fas fa-check-circle"></i>30% Refund Policy</li>
+          <li><i class="fas fa-check-circle"></i>Standard Features</li>
+          <li><i class="fas fa-check-circle"></i>Email Support</li>
+        </ul>
+        <button class="purchase-btn" onclick="showPayment('Weekly', '249')">PURCHASE NOW</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-title">MONTHLY</div>
+        <div class="plan-price">₹499 <span>/ month</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i>10 Predictions / Day</li>
+          <li><i class="fas fa-check-circle"></i>40% Refund Policy</li>
+          <li><i class="fas fa-check-circle"></i>Standard Features</li>
+          <li><i class="fas fa-check-circle"></i>Priority Support</li>
+        </ul>
+        <button class="purchase-btn" onclick="showPayment('Monthly', '499')">PURCHASE NOW</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="popular-badge">POPULAR</div>
+        <div class="plan-title">3-MONTH</div>
+        <div class="plan-price">₹699 <span>/ 3 months</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i>15 Predictions / Day</li>
+          <li><i class="fas fa-check-circle"></i>50% Refund Policy</li>
+          <li><i class="fas fa-check-circle"></i>Pro Features</li>
+          <li><i class="fas fa-check-circle"></i>Priority Support</li>
+        </ul>
+        <button class="purchase-btn" onclick="showPayment('3-Month', '699')">PURCHASE NOW</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-title">1-YEAR</div>
+        <div class="plan-price">₹1699 <span>/ year</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i>45 Predictions / Day</li>
+          <li><i class="fas fa-check-circle"></i>75% Refund Policy</li>
+          <li><i class="fas fa-check-circle"></i>All Pro Features</li>
+          <li><i class="fas fa-check-circle"></i>24/7 Priority Support</li>
+        </ul>
+        <button class="purchase-btn" onclick="showPayment('1-Year', '1699')">PURCHASE NOW</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 SILENTXKILLER_86. All Rights Reserved.</p>
+    <p>Powered by <span class="ai-credit">Doraemon AI</span></p>
+  </footer>
+
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-content">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h2 style="color: var(--primary); margin-bottom: 10px;">Selected Plan: <span id="selectedPlan"></span></h2>
+      <div style="color: var(--primary); font-size: 20px; font-weight: 700; margin-bottom: 20px;" id="planPrice"></div>
+      
+      <div class="payment-tabs">
+        <button class="tab-btn active" onclick="switchTab('qrTab', this)">QR Code</button>
+        <button class="tab-btn" onclick="switchTab('manualTab', this)">UTR SUBMIT</button>
+      </div>
+      
+      <div id="qrTab" class="tab-content active">
+        <div class="qr-code-container">
+          <img src="https://ik.imagekit.io/68edq6qwpy/IMG_20250821_195601.jpg?updatedAt=1755786498268" alt="QR Code">
+        </div>
+        <p style="color: var(--gray); margin: 15px 0;">Scan this QR code to complete the payment.</p>
+      </div>
+      
+      <div id="manualTab" class="tab-content">
+        <div class="manual-input">
+          <input type="text" id="manualUTR" placeholder="Enter 12-digit UTR number" maxlength="12" />
+          <p style="color: var(--gray); font-size: 14px;">After payment, enter the UTR number from your bank.</p>
+        </div>
+        <button class="submit-btn" onclick="submitPayment()">SUBMIT PAYMENT</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Payment verified! Opening Telegram...</div>
+
+  <script>
+    let currentPlan = '';
+    let currentPrice = '';
+    let isDarkMode = false;
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      isDarkMode = !isDarkMode;
+      if (isDarkMode) {
+        document.body.classList.add('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      } else {
+        document.body.classList.remove('dark-mode');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      }
+    });
+
+    function showPayment(plan, price) {
+      currentPlan = plan;
+      currentPrice = price;
+      document.getElementById('selectedPlan').textContent = plan;
+      document.getElementById('planPrice').textContent = `₹${price}`;
+      
+      const paymentModal = document.getElementById('paymentModal');
+      paymentModal.style.display = 'flex';
+      setTimeout(() => paymentModal.classList.add('active'), 10);
+      
+      document.getElementById('manualUTR').value = '';
+      switchTab('qrTab', document.querySelector('.tab-btn'));
+    }
+
+    function closeModal() {
+      const paymentModal = document.getElementById('paymentModal');
+      paymentModal.classList.remove('active');
+      setTimeout(() => {
+        paymentModal.style.display = 'none';
+      }, 300);
+    }
+
+    function switchTab(tabId, clickedButton) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      clickedButton.classList.add('active');
+    }
+
+    function submitPayment() {
+      const utrInput = document.getElementById('manualUTR');
+      const utr = utrInput.value.trim();
+
+      if (!utr || utr.length !== 12 || !/^\d+$/.test(utr)) {
+        alert('Please enter a valid 12-digit UTR number.');
+        utrInput.focus();
+        return;
+      }
+      
+      const message = `Hello, SILENTXKILLER,\nI have completed the payment for the ${currentPlan} plan (₹${currentPrice}).\n\nMy UTR is: ${utr}\n\nPlease verify and activate my plan.`;
+      window.open(`https://t.me/SILENTXKILLER_86?text=${encodeURIComponent(message)}`, '_blank');
+
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      toast.style.animation = 'toastIn 0.5s, toastOut 0.5s 2.5s';
+      
+      setTimeout(() => {
+        toast.style.display = 'none';
+        closeModal();
+      }, 3000);
+    }
+
+    window.onclick = function(event) {
+      if (event.target === document.getElementById('paymentModal')) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
